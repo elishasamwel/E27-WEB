@@ -172,7 +172,7 @@ export function ServiceDetailModal({
             <div className="p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/40">
               <span className="text-gray-500 dark:text-gray-400 block">Service Model</span>
               <span className="font-bold text-gray-800 dark:text-gray-200 text-sm">
-                100% Online or Kigamboni Office Walk-In
+                100% Online or Chamazi, Temeke Office Walk-In
               </span>
             </div>
           </div>

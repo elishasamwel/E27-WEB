@@ -175,7 +175,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     disclaimer: {
       short: 'E27 is an independent private digital service provider and is not affiliated with or operated by the Government of Tanzania.',
-      full: 'Notice: E27 is a private technological and digital consultancy located in Kigamboni, Dar es Salaam. We assist clients with guidance, paperwork preparation, online applications, and digital platform facilitation. We do not issue official state documents directly; all approvals are processed by respective state authorities.',
+      full: 'Notice: E27 is a private technological and digital consultancy located in Chamazi, Temeke, Dar es Salaam. We assist clients with guidance, paperwork preparation, online applications, and digital platform facilitation. We do not issue official state documents directly; all approvals are processed by respective state authorities.',
     },
     categories: {
       all: 'All Services',
@@ -287,7 +287,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     disclaimer: {
       short: 'E27 ni mtoa huduma binafsi na huru wa kidijitali na haihusiani wala kuendeshwa na Serikali ya Tanzania.',
-      full: 'Taarifa Muhimu: E27 ni kampuni binafsi ya kusaidia mifumo ya kidijitali iliyopo Kigamboni, Dar es Salaam. Tunawasaidia wateja mwongozo wa kuandaa nyaraka na kufanya maombi mtandaoni. Hatuitoi nyaraka za serikali moja kwa moja; utoaji wote unafanywa na mamlaka husika.',
+      full: 'Taarifa Muhimu: E27 ni kampuni binafsi ya kusaidia mifumo ya kidijitali iliyopo Chamazi, Temeke, Dar es Salaam. Tunawasaidia wateja mwongozo wa kuandaa nyaraka na kufanya maombi mtandaoni. Hatuitoi nyaraka za serikali moja kwa moja; utoaji wote unafanywa na mamlaka husika.',
     },
     categories: {
       all: 'Huduma Zote',
@@ -399,7 +399,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     disclaimer: {
       short: 'E27 是一家独立的私营数字技术服务公司，不隶属于坦桑尼亚政府部门。',
-      full: '声明：E27 位于坦桑尼亚达累斯萨拉姆基甘博尼（Kigamboni），是一家独立的数字化协助服务机构。我们协助客户整理材料、在线递交和技术托管。官方证件最终由坦桑尼亚各法定主管机构审批发放。',
+      full: '声明：E27 位于坦桑尼亚达累斯萨拉姆泰梅克区查马齐（Chamazi, Temeke），是一家独立的数字化协助服务机构。我们协助客户整理材料、在线递交和技术托管。官方证件最终由坦桑尼亚各法定主管机构审批发放。',
     },
     categories: {
       all: '所有服务',
@@ -511,7 +511,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     disclaimer: {
       short: 'E27 est un prestataire privé indépendant et n’est ni affilié ni géré par le gouvernement de Tanzanie.',
-      full: 'Avis : E27 est une agence numérique privée située à Kigamboni, Dar es Salaam. Nous accompagnons nos clients dans la préparation des dossiers et les démarches en ligne. Les documents officiels sont délivrés exclusivement par les autorités tanzaniennes compétentes.',
+      full: 'Avis : E27 est une agence numérique privée située à Chamazi, Temeke, Dar es Salaam. Nous accompagnons nos clients dans la préparation des dossiers et les démarches en ligne. Les documents officiels sont délivrés exclusivement par les autorités tanzaniennes compétentes.',
     },
     categories: {
       all: 'Tous les Services',
@@ -623,7 +623,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     disclaimer: {
       short: 'E27 ist ein unabhängiger privater Dienstleister und nicht Teil der Regierung von Tansania.',
-      full: 'Hinweis: E27 ist ein privates IT- und Beratungsunternehmen in Kigamboni, Daressalam. Wir unterstützen Kunden bei der Zusammenstellung von Unterlagen und der Online-Abwicklung. Die Erteilung amtlicher Dokumente obliegt den zuständigen staatlichen Behörden Tansanias.',
+      full: 'Hinweis: E27 ist ein privates IT- und Beratungsunternehmen in Chamazi, Temeke, Daressalam. Wir unterstützen Kunden bei der Zusammenstellung von Unterlagen und der Online-Abwicklung. Die Erteilung amtlicher Dokumente obliegt den zuständigen staatlichen Behörden Tansanias.',
     },
     categories: {
       all: 'Alle Dienste',

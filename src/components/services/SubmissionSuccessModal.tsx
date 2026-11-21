@@ -131,7 +131,7 @@ export function SubmissionSuccessModal({
             </h4>
             <ol className="list-decimal list-inside space-y-1 pl-1">
               <li>
-                <strong>Verification:</strong> Our specialists in Kigamboni review your submitted information.
+                <strong>Verification:</strong> Our specialists in Chamazi, Temeke, Dar es Salaam review your submitted information.
               </li>
               <li>
                 <strong>Direct Updates:</strong> We contact you directly via WhatsApp or phone call.

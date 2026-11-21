@@ -1,17 +1,17 @@
 import { ServiceItem, BlogPost, ServiceApplication, BlogComment, WebsiteSettings, CustomerProfile } from '../types';
 
 export const initialServices: ServiceItem[] = [
-  // 1. Cheti cha Kuzaliwa — RITA
+  // 1. Cheti cha Kuzaliwa
   {
     id: 'srv-rita-birth',
     category: 'government',
     code: 'rita_birth',
     name: {
-      sw: 'Cheti cha Kuzaliwa — RITA',
-      en: 'Cheti cha Kuzaliwa — RITA',
-      zh: 'RITA 出生证明 (Birth Certificate)',
-      fr: 'Acte de Naissance — RITA',
-      de: 'Geburtsurkunde — RITA',
+      sw: 'Cheti cha Kuzaliwa',
+      en: 'Cheti cha Kuzaliwa',
+      zh: '出生证明 (Birth Certificate)',
+      fr: 'Acte de Naissance',
+      de: 'Geburtsurkunde',
     },
     shortDesc: {
       sw: 'Msaada wa maombi mapya ya cheti cha kuzaliwa, uhakiki, marekebisho, na nakala zilizoidhinishwa RITA.',
@@ -75,17 +75,17 @@ export const initialServices: ServiceItem[] = [
     },
   },
 
-  // 2. Cheti cha Kifo — RITA
+  // 2. Cheti cha Kifo
   {
     id: 'srv-rita-death',
     category: 'government',
     code: 'rita_death',
     name: {
-      sw: 'Cheti cha Kifo — RITA',
-      en: 'Cheti cha Kifo — RITA',
-      zh: 'RITA 死亡证明 (Death Certificate)',
-      fr: 'Acte de Décès — RITA',
-      de: 'Sterbeurkunde — RITA',
+      sw: 'Cheti cha Kifo',
+      en: 'Cheti cha Kifo',
+      zh: '死亡证明 (Death Certificate)',
+      fr: 'Acte de Décès',
+      de: 'Sterbeurkunde',
     },
     shortDesc: {
       sw: 'Mwongozo na uwasilishaji wa usajili wa cheti rasmi cha kifo kupitia mfumo wa RITA.',
@@ -154,17 +154,17 @@ export const initialServices: ServiceItem[] = [
     },
   },
 
-  // 3. Kusajili Jina la Biashara — BRELA
+  // 3. Kusajili Jina la Biashara
   {
     id: 'srv-brela-name',
     category: 'government',
     code: 'brela_name',
     name: {
-      sw: 'Kusajili Jina la Biashara — BRELA',
-      en: 'Kusajili Jina la Biashara — BRELA',
-      zh: 'BRELA 商号/企业名称注册',
-      fr: 'Enregistrement de Nom Commercial — BRELA',
-      de: 'Geschäftsnamen-Registrierung — BRELA',
+      sw: 'Kusajili Jina la Biashara',
+      en: 'Kusajili Jina la Biashara',
+      zh: '商号/企业名称注册',
+      fr: 'Enregistrement de Nom Commercial',
+      de: 'Geschäftsnamen-Registrierung',
     },
     shortDesc: {
       sw: 'Usajili wa jina la biashara (Sole Proprietorship) kupitia mfumo wa BRELA ORS kwa uhakika.',
@@ -233,17 +233,17 @@ export const initialServices: ServiceItem[] = [
     },
   },
 
-  // 4. Kusajili Kampuni — BRELA
+  // 4. Kusajili Kampuni
   {
     id: 'srv-brela-company',
     category: 'government',
     code: 'brela_company',
     name: {
-      sw: 'Kusajili Kampuni — BRELA',
-      en: 'Kusajili Kampuni — BRELA',
-      zh: 'BRELA 有限责任公司设立与注册',
-      fr: 'Création de Société — BRELA',
-      de: 'Gesellschaftsgründung (Ltd) — BRELA',
+      sw: 'Kusajili Kampuni',
+      en: 'Kusajili Kampuni',
+      zh: '有限责任公司设立与注册',
+      fr: 'Création de Société',
+      de: 'Gesellschaftsgründung (Ltd)',
     },
     shortDesc: {
       sw: 'Usajili kamili wa kampuni (Limited Company) BRELA, Katiba (MEMARTS), wanahisa na wakurugenzi.',
@@ -593,17 +593,17 @@ export const initialServices: ServiceItem[] = [
     },
   },
 
-  // 6. TIN Number — TRA
+  // 6. TIN Number
   {
     id: 'srv-tra-tin',
     category: 'government',
     code: 'tra_tin',
     name: {
-      sw: 'TIN Number — TRA',
-      en: 'TIN Number — TRA',
-      zh: 'TRA 纳税人识别号 (TIN Number)',
-      fr: 'Numéro TIN — TRA',
-      de: 'TIN Steuernummer — TRA',
+      sw: 'TIN Number',
+      en: 'TIN Number',
+      zh: '纳税人识别号 (TIN Number)',
+      fr: 'Numéro TIN',
+      de: 'TIN Steuernummer',
     },
     shortDesc: {
       sw: 'Usajili wa TIN ya mtu binafsi au biashara kupitia TRA na upatikanaji wa cheti.',
@@ -1062,7 +1062,7 @@ export const initialServices: ServiceItem[] = [
     },
     fullDesc: {
       sw: 'Inua biashara yako mtandaoni kwa tovuti yenye mwonekano wa kisasa, kasi ya juu na usalama. E27 inakusimamia kila hatua: kuanzia usanifu, maudhui, fomu, malipo ya simu, hadi usimamizi na masasisho ya kila mwezi.',
-      en: 'Transform your brand presence with blazing-fast, responsive, and SEO-optimized websites built by E27 in Kigamboni. We handle page structuring, visual branding, WhatsApp integrations, payment gateways, and monthly management.',
+      en: 'Transform your brand presence with blazing-fast, responsive, and SEO-optimized websites built by E27 in Chamazi, Temeke, Dar es Salaam. We handle page structuring, visual branding, WhatsApp integrations, payment gateways, and monthly management.',
       zh: '由 E27 资深工程师团队打造，兼具国际水准审美与本地极速访问体验。涵盖页面架构、视觉主视觉、手机端自适应、WhatsApp 客户咨询组件、在线支付及长期安全技术维护。',
       fr: 'Maximisez votre visibilité numérique avec des sites web ultra-rapides, élégants et pris en charge de A à Z.',
       de: 'Stärken Sie Ihre digitale Identität mit schnellen, sicheren und suchmaschinenoptimierten Weblösungen inklusive fortlaufender Wartung.',
@@ -1620,9 +1620,9 @@ export const initialSettings: WebsiteSettings = {
   whatsApp: '+255714530815',
   email: 'elishasamwel27@gmail.com',
   supportEmail: 'elishasamwel27@gmail.com',
-  location: 'Kijichi, Kigamboni, Dar es Salaam, Tanzania',
+  location: 'Chamazi, Temeke, Dar es Salaam, Tanzania',
   officeHours: 'Monday - Saturday: 8:00 AM - 6:00 PM EAT | Sunday: Closed',
-  mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15846.549247012356!2d39.3080!3d-6.8750!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c48b2649060b9%3A0x6b74cb2e448bdf1b!2sKijichi%2C%20Dar%20es%20Salaam%2C%20Tanzania!5e0!3m2!1sen!2stz!4v1700000000000!5m2!1sen!2stz',
+  mapEmbedUrl: 'https://www.google.com/maps?q=Chamazi,+Temeke,+Dar+es+Salaam,+Tanzania&output=embed',
   socials: {
     facebook: '',
     instagram: '',

@@ -56,17 +56,34 @@ function safeSet<T>(key: string, value: T): void {
   }
 }
 
-// Ensure initial seed
+let hasInitializedStorage = false;
+
+// Ensure initial seed & migrations
 export function initializeStorage(): void {
-  const CURRENT_DATA_VERSION = 'v6_whatsapp_country_code';
+  if (typeof window === 'undefined') return;
+  const CURRENT_DATA_VERSION = 'v8_service_names_clean';
+  if (hasInitializedStorage && localStorage.getItem('e27_data_ver') === CURRENT_DATA_VERSION) {
+    return;
+  }
+  hasInitializedStorage = true;
+
   if (localStorage.getItem('e27_data_ver') !== CURRENT_DATA_VERSION) {
     safeSet(STORAGE_KEYS.SERVICES, initialServices);
     const existingSettings = safeParse<WebsiteSettings | null>(STORAGE_KEYS.SETTINGS, null);
     if (existingSettings) {
+      const shouldUpdateLocation =
+        !existingSettings.location ||
+        existingSettings.location.toLowerCase().includes('kijichi') ||
+        existingSettings.location.toLowerCase().includes('kigamboni');
+      const shouldUpdateMap =
+        !existingSettings.mapEmbedUrl ||
+        existingSettings.mapEmbedUrl.includes('Kijichi');
       safeSet(STORAGE_KEYS.SETTINGS, {
         ...existingSettings,
         whatsApp: '+255714530815',
         phone: existingSettings.phone === '0714530815' ? '+255 714 530 815' : existingSettings.phone,
+        location: shouldUpdateLocation ? initialSettings.location : existingSettings.location,
+        mapEmbedUrl: shouldUpdateMap ? initialSettings.mapEmbedUrl : existingSettings.mapEmbedUrl,
       });
     } else {
       safeSet(STORAGE_KEYS.SETTINGS, initialSettings);
@@ -103,7 +120,7 @@ export function initializeStorage(): void {
         email: 'baraka@gmail.com',
         phone: '+255 718 112 233',
         subject: 'Inquiry about BRELA Company Registration cost',
-        message: 'Hello E27 team, I want to register a company with 2 directors. Can you explain the full process and fees for Kigamboni branch?',
+        message: 'Hello E27 team, I want to register a company with 2 directors. Can you explain the full process and fees for Chamazi, Temeke branch?',
         submittedAt: '2026-09-06T14:10:00Z',
         read: false,
         status: 'new',
@@ -138,6 +155,7 @@ export function initializeStorage(): void {
 
 // ----------------- SERVICES -----------------
 export function getServices(): ServiceItem[] {
+  initializeStorage();
   const list = safeParse<ServiceItem[]>(STORAGE_KEYS.SERVICES, initialServices);
   return (list || []).map((s) => ({
     ...s,
@@ -525,6 +543,7 @@ export function clearAllNotifications(): void {
 
 // ----------------- SETTINGS -----------------
 export function getSettings(): WebsiteSettings {
+  initializeStorage();
   return safeParse<WebsiteSettings>(STORAGE_KEYS.SETTINGS, initialSettings);
 }
 

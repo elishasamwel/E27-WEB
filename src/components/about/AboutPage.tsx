@@ -42,7 +42,7 @@ export function AboutPage({ currentLang, onNavigate }: AboutPageProps) {
             {t.about?.title || 'Empowering Tanzania’s Digital Future'}
           </h1>
           <p className="text-base text-gray-200 leading-relaxed max-w-2xl mx-auto drop-shadow-sm">
-            Bridging the gap between individuals, businesses, and essential online platforms through speed, integrity, and local expertise in Kijichi, Kigamboni, Dar es Salaam.
+            Bridging the gap between individuals, businesses, and essential online platforms through speed, integrity, and local expertise in Chamazi, Temeke, Dar es Salaam.
           </p>
         </div>
       </section>
@@ -71,7 +71,7 @@ export function AboutPage({ currentLang, onNavigate }: AboutPageProps) {
               Bridging the Gap in Tanzania's Digital Ecosystem
             </h2>
             <p>
-              Founded in Kijichi, Kigamboni, Dar es Salaam, <strong>E27</strong> was born out of a desire to eliminate bureaucratic friction and digital complexity for everyday citizens, ambitious entrepreneurs, and expanding enterprises.
+              Founded in Chamazi, Temeke, Dar es Salaam, <strong>E27</strong> was born out of a desire to eliminate bureaucratic friction and digital complexity for everyday citizens, ambitious entrepreneurs, and expanding enterprises.
             </p>
             <p>
               While Tanzania continues to rapidly modernize its public administrative portals (including RITA e-Huduma, TRA Taxpayer Portal, BRELA ORS, TAUSI for municipal trade licences, and NeST for public procurement), navigating requirements, formats, and technical prerequisites can be time-consuming and challenging.
@@ -86,7 +86,7 @@ export function AboutPage({ currentLang, onNavigate }: AboutPageProps) {
             <div className="flex items-center gap-3">
               <MapPin className="w-6 h-6 text-red-500" />
               <div>
-                <h3 className="text-lg font-bold text-white">Based in Kijichi, Kigamboni</h3>
+                <h3 className="text-lg font-bold text-white">Based in Chamazi, Temeke</h3>
                 <p className="text-xs text-gray-400">{settings.location}</p>
               </div>
             </div>

@@ -9,6 +9,7 @@ import {
   Eye,
   EyeOff,
   LogOut,
+  LogIn,
   Save,
   Download,
   Mail,
@@ -62,9 +63,9 @@ export function AdminDashboard({ onNavigateHome }: AdminDashboardProps) {
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
 
-  // Register form state (restricted exclusively to AUTHORIZED_ADMIN_EMAIL)
-  const [regEmail, setRegEmail] = useState(AUTHORIZED_ADMIN_EMAIL);
-  const [regName, setRegName] = useState('Elisha Samwel');
+  // Register form state (validation rule enforced on submit)
+  const [regEmail, setRegEmail] = useState('');
+  const [regName, setRegName] = useState('');
   const [regPassword, setRegPassword] = useState('');
   const [regConfirmPassword, setRegConfirmPassword] = useState('');
   const [regError, setRegError] = useState('');
@@ -155,15 +156,15 @@ export function AdminDashboard({ onNavigateHome }: AdminDashboardProps) {
   const handleResetOrReRegister = () => {
     if (
       window.confirm(
-        'Are you sure you want to reset or re-register the administrator account? Only elishasamwel27@gmail.com will be permitted to register.'
+        'Are you sure you want to reset or re-register the administrator account?'
       )
     ) {
       resetAdminAccount();
       setAdminUser(null);
       setIsAuthenticated(false);
       setAuthMode('register');
-      setRegEmail(AUTHORIZED_ADMIN_EMAIL);
-      setRegName('Elisha Samwel');
+      setRegEmail('');
+      setRegName('');
       setRegPassword('');
       setRegConfirmPassword('');
       setLoginError('');
@@ -221,60 +222,50 @@ export function AdminDashboard({ onNavigateHome }: AdminDashboardProps) {
               E27
             </div>
             <h2 className="text-2xl font-black text-gray-900 dark:text-white tracking-tight">
-              {authMode === 'register' ? 'Register Administrator' : 'E27 Admin Portal'}
+              {authMode === 'register' ? 'Register' : 'E27 Admin Portal'}
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {authMode === 'register'
-                ? 'Only elishasamwel27@gmail.com is authorized to register this administrator account.'
-                : 'Sign in with your registered administrator email and password.'}
+                ? 'Create your administrator account to access the E27 dashboard.'
+                : 'Log in with your registered administrator email and password.'}
             </p>
           </div>
 
-          {/* Security Notice for Registration */}
-          {authMode === 'register' && (
-            <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 text-xs flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-              <span>
-                <strong>Strict Policy:</strong> Only <strong>{AUTHORIZED_ADMIN_EMAIL}</strong> is permitted to register this admin account.
-              </span>
-            </div>
-          )}
-
-          {/* Toggle between Login and Register if an admin already exists */}
-          {adminUser && (
-            <div className="flex rounded-xl bg-gray-100 dark:bg-gray-800 p-1 border border-gray-200 dark:border-gray-700">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('login');
-                  setLoginError('');
-                  setRegError('');
-                }}
-                className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  authMode === 'login'
-                    ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode('register');
-                  setLoginError('');
-                  setRegError('');
-                }}
-                className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  authMode === 'register'
-                    ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
-                }`}
-              >
-                Re-Register
-              </button>
-            </div>
-          )}
+          {/* Toggle between Log In and Register */}
+          <div className="flex rounded-xl bg-gray-100 dark:bg-gray-800 p-1 border border-gray-200 dark:border-gray-700">
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode('login');
+                setLoginError('');
+                setRegError('');
+              }}
+              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${
+                authMode === 'login'
+                  ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+              }`}
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>Log In</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode('register');
+                setLoginError('');
+                setRegError('');
+              }}
+              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${
+                authMode === 'register'
+                  ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+              }`}
+            >
+              <UserPlus className="w-3.5 h-3.5" />
+              <span>{adminUser ? 'Re-Register' : 'Register'}</span>
+            </button>
+          </div>
 
           {/* Error messages */}
           {authMode === 'login' && loginError && (
@@ -303,15 +294,12 @@ export function AdminDashboard({ onNavigateHome }: AdminDashboardProps) {
                   <input
                     type="email"
                     required
-                    placeholder="elishasamwel27@gmail.com"
+                    placeholder="Enter administrator email..."
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-600 focus:outline-none"
                   />
                 </div>
-                <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
-                  Permitted email: <span className="font-mono font-semibold text-red-600 dark:text-red-400">{AUTHORIZED_ADMIN_EMAIL}</span>
-                </p>
               </div>
 
               <div>
@@ -371,7 +359,7 @@ export function AdminDashboard({ onNavigateHome }: AdminDashboardProps) {
                 className="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs tracking-wider uppercase shadow-md shadow-red-600/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 <UserPlus className="w-4 h-4" />
-                <span>Register Administrator Account</span>
+                <span>Register</span>
               </button>
             </form>
           ) : (
@@ -420,9 +408,10 @@ export function AdminDashboard({ onNavigateHome }: AdminDashboardProps) {
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs tracking-wider uppercase shadow-md shadow-red-600/20 transition-all active:scale-[0.98]"
+                className="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs tracking-wider uppercase shadow-md shadow-red-600/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
               >
-                Sign In to Admin Portal
+                <LogIn className="w-4 h-4" />
+                <span>Log In</span>
               </button>
 
               <div className="pt-2 text-center">
@@ -450,7 +439,7 @@ export function AdminDashboard({ onNavigateHome }: AdminDashboardProps) {
             <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-red-50 text-red-600 dark:bg-red-950/60 dark:text-red-400 border border-red-200 dark:border-red-900">
               Staff Console
             </span>
-            <span className="text-xs text-gray-500 dark:text-gray-400">Kijichi, Kigamboni Operations</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">Chamazi, Temeke, Dar es Salaam Operations</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight mt-1">
             E27 Central Management Dashboard

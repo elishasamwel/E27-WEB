@@ -57,7 +57,7 @@ export function Footer({
               Ready to get your services processed?
             </h3>
             <p className="text-sm text-gray-400 max-w-2xl">
-              From birth certificates and TIN registration to custom company websites and .co.tz domains — our team in Kijichi, Kigamboni is ready to help.
+              From birth certificates and TIN registration to custom company websites and .co.tz domains — our team in Chamazi, Temeke, Dar es Salaam is ready to help.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -230,8 +230,7 @@ export function Footer({
         {/* Bottom Bar: Copyright, Language selection */}
         <div className="mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <div>
-            <p>{t.footer.copyright} — Kigamboni, Dar es Salaam, Tanzania.</p>
-            <p className="text-[11px] text-gray-500 mt-0.5">{t.footer.rights}</p>
+            <p>{t.footer.copyright}</p>
           </div>
 
           <div className="flex items-center gap-2">

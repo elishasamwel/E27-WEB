@@ -78,7 +78,7 @@ export function HomePage({
   const faqs = [
     {
       q: 'Is E27 an official government agency?',
-      a: 'No. E27 is an independent private digital service and technology consultancy based in Kijichi, Kigamboni, Dar es Salaam. We assist citizens, entrepreneurs, and firms with professional documentation, online portal submissions, and IT solutions. Official legal certificates and licences are evaluated and issued by the respective state authorities (RITA, TRA, BRELA, TAUSI, etc.).',
+      a: 'No. E27 is an independent private digital service and technology consultancy based in Chamazi, Temeke, Dar es Salaam. We assist citizens, entrepreneurs, and firms with professional documentation, online portal submissions, and IT solutions. Official legal certificates and licences are evaluated and issued by the respective state authorities (RITA, TRA, BRELA, TAUSI, etc.).',
     },
     {
       q: 'How fast can E27 process my application?',
@@ -323,7 +323,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 6. KIGAMBONI OFFICE LOCATION CALLOUT */}
+      {/* 6. CHAMAZI OFFICE LOCATION CALLOUT */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-gradient-to-br from-red-600 via-red-700 to-gray-900 p-8 sm:p-12 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl text-center md:text-left">
@@ -331,10 +331,10 @@ export function HomePage({
               Walk-in or 100% Online
             </span>
             <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-              Visit E27 in Kigamboni, Dar es Salaam
+              Visit E27 in Chamazi, Temeke, Dar es Salaam
             </h3>
             <p className="text-xs sm:text-sm text-gray-100 leading-relaxed">
-              We welcome clients at our physical office in Kigamboni, or you can complete your entire application online from anywhere in Tanzania. Fast, reliable, and completely transparent.
+              We welcome clients at our physical office in Chamazi, Temeke, Dar es Salaam, or you can complete your entire application online from anywhere in Tanzania. Fast, reliable, and completely transparent.
             </p>
             <p className="text-xs text-red-100 font-mono">
               Working Hours: {settings.officeHours}

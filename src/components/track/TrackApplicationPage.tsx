@@ -338,7 +338,7 @@ export function TrackApplicationPage({
           {/* Contact Support CTA */}
           <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-slate-500">
-              Have questions regarding this reference? Our support desk in Kigamboni is available on WhatsApp.
+              Have questions regarding this reference? Our support desk in Chamazi, Temeke, Dar es Salaam is available on WhatsApp.
             </p>
             <a
               href={`https://wa.me/${getWhatsAppCleanNumber(settings.whatsApp)}?text=Hello%20E27,%20I%20am%20inquiring%20about%20my%20application%20reference%20${searchedApp.id}`}
