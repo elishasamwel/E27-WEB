@@ -45,7 +45,6 @@ export function Footer({
     { id: 'pricing', label: t.nav.pricing },
     { id: 'about', label: t.nav.about },
     { id: 'contact', label: t.nav.contact },
-    { id: 'admin', label: t.nav.admin },
   ];
 
   return (

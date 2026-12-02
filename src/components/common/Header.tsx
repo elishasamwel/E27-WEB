@@ -9,12 +9,10 @@ import {
   ShieldCheck,
   ChevronDown,
   Sparkles,
-  PhoneCall,
-  UserCheck
+  PhoneCall
 } from 'lucide-react';
 import { Language } from '../../types';
 import { translations } from '../../translations';
-import { isAdminLoggedIn } from '../../services/storage';
 
 interface HeaderProps {
   currentLang: Language;
@@ -45,17 +43,9 @@ export function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const t = translations[currentLang];
-
-  useEffect(() => {
-    setIsAdmin(isAdminLoggedIn());
-    const handleStorage = () => setIsAdmin(isAdminLoggedIn());
-    window.addEventListener('e27_storage_updated', handleStorage);
-    return () => window.removeEventListener('e27_storage_updated', handleStorage);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -126,21 +116,6 @@ export function Header({
                 {item.label}
               </button>
             ))}
-
-            {/* Admin Dashboard shortcut button */}
-            <button
-              id="nav-admin-btn"
-              onClick={() => onNavigate('admin')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors duration-150 ml-1 border ${
-                activePage === 'admin'
-                  ? 'border-red-500 text-red-600 bg-red-50 dark:bg-red-950/60 dark:text-red-400'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-red-400 hover:text-red-600 dark:hover:text-red-400'
-              }`}
-              title="Admin Portal Management"
-            >
-              <UserCheck className="w-3.5 h-3.5" />
-              <span>{t.nav.admin}</span>
-            </button>
           </nav>
 
           {/* Right Controls: Language & Theme Toggle (Simple Header) */}
@@ -263,17 +238,6 @@ export function Header({
                 <span>{item.label}</span>
               </button>
             ))}
-
-            <button
-              onClick={() => {
-                onNavigate('admin');
-                setMobileMenuOpen(false);
-              }}
-              className="flex items-center gap-2 w-full px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-red-600"
-            >
-              <UserCheck className="w-4 h-4 text-red-600 dark:text-red-400" />
-              <span>{t.nav.admin}</span>
-            </button>
           </div>
         </div>
       )}

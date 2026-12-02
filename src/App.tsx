@@ -8,13 +8,12 @@ import { AboutPage } from './components/about/AboutPage';
 import { ServicesPage } from './components/services/ServicesPage';
 import { PricingPage } from './components/pricing/PricingPage';
 import { ContactPage } from './components/contact/ContactPage';
-import { AdminDashboard } from './components/admin/AdminDashboard';
 import { ApplicationModal } from './components/services/ApplicationModal';
 import { ServiceDetailModal } from './components/services/ServiceDetailModal';
 import { SubmissionSuccessModal } from './components/services/SubmissionSuccessModal';
 import { MessageCircle } from 'lucide-react';
 
-const VALID_PAGES = ['home', 'services', 'pricing', 'about', 'contact', 'admin'] as const;
+const VALID_PAGES = ['home', 'services', 'pricing', 'about', 'contact'] as const;
 
 const PAGE_SEO: Record<string, { title: string; description: string }> = {
   home: {
@@ -41,11 +40,6 @@ const PAGE_SEO: Record<string, { title: string; description: string }> = {
     title: 'Contact E27 | Chamazi, Temeke, Dar es Salaam & WhatsApp Support',
     description:
       'Contact E27 in Chamazi, Temeke, Dar es Salaam or reach us on WhatsApp +255 714 530 815 for fast assistance with online and digital services.',
-  },
-  admin: {
-    title: 'E27 Admin Portal | Central Management Dashboard',
-    description:
-      'E27 central operations console for managing service requests, customer inquiries, pricing, and website settings.',
   },
 };
 
@@ -216,14 +210,6 @@ export default function App() {
 
       case 'contact':
         return <ContactPage currentLang={currentLang} />;
-
-      case 'admin':
-        return (
-          <AdminDashboard
-            currentLang={currentLang}
-            onNavigateHome={() => navigateTo('home')}
-          />
-        );
 
       default:
         return (
