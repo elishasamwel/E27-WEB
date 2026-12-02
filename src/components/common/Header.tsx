@@ -68,6 +68,7 @@ export function Header({
   const navLinks = [
     { id: 'home', label: t.nav.home },
     { id: 'services', label: t.nav.services },
+    { id: 'pricing', label: t.nav.pricing },
     { id: 'about', label: t.nav.about },
     { id: 'contact', label: t.nav.contact },
   ];
@@ -116,7 +117,7 @@ export function Header({
                 key={item.id}
                 id={`nav-link-${item.id}`}
                 onClick={() => onNavigate(item.id)}
-                className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors duration-150 ${
+                className={`px-3.5 py-2 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   activePage === item.id
                     ? 'text-red-600 dark:text-red-500 bg-red-50 dark:bg-red-950/40 font-bold'
                     : 'text-gray-700 dark:text-gray-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-800/60'

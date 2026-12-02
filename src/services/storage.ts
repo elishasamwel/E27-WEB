@@ -10,6 +10,7 @@ import {
   ApplicationStatus,
   CommentStatus,
   AdminUser,
+  PricingItem,
 } from '../types';
 import {
   initialServices,
@@ -18,10 +19,12 @@ import {
   initialApplications,
   initialCustomers,
   initialSettings,
+  initialPricing,
 } from '../data/initialData';
 
 const STORAGE_KEYS = {
   SERVICES: 'e27_services',
+  PRICING: 'e27_pricing',
   BLOG_POSTS: 'e27_blog_posts',
   COMMENTS: 'e27_comments',
   APPLICATIONS: 'e27_applications',
@@ -61,7 +64,7 @@ let hasInitializedStorage = false;
 // Ensure initial seed & migrations
 export function initializeStorage(): void {
   if (typeof window === 'undefined') return;
-  const CURRENT_DATA_VERSION = 'v8_service_names_clean';
+  const CURRENT_DATA_VERSION = 'v9_pricing_and_stats';
   if (hasInitializedStorage && localStorage.getItem('e27_data_ver') === CURRENT_DATA_VERSION) {
     return;
   }
@@ -69,6 +72,7 @@ export function initializeStorage(): void {
 
   if (localStorage.getItem('e27_data_ver') !== CURRENT_DATA_VERSION) {
     safeSet(STORAGE_KEYS.SERVICES, initialServices);
+    safeSet(STORAGE_KEYS.PRICING, initialPricing);
     const existingSettings = safeParse<WebsiteSettings | null>(STORAGE_KEYS.SETTINGS, null);
     if (existingSettings) {
       const shouldUpdateLocation =
@@ -92,6 +96,9 @@ export function initializeStorage(): void {
   } else {
     if (!localStorage.getItem(STORAGE_KEYS.SERVICES)) {
       safeSet(STORAGE_KEYS.SERVICES, initialServices);
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.PRICING)) {
+      safeSet(STORAGE_KEYS.PRICING, initialPricing);
     }
     if (!localStorage.getItem(STORAGE_KEYS.SETTINGS)) {
       safeSet(STORAGE_KEYS.SETTINGS, initialSettings);
@@ -717,4 +724,21 @@ export function logoutAdmin(): void {
 export function saveSettings(settings: WebsiteSettings): void {
   updateSettings(settings);
 }
+
+// ----------------- PRICING -----------------
+export function getPricing(): PricingItem[] {
+  initializeStorage();
+  const list = safeParse<PricingItem[]>(STORAGE_KEYS.PRICING, initialPricing);
+  return (list && list.length > 0 ? list : initialPricing).slice().sort((a, b) => a.order - b.order);
+}
+
+export function savePricing(items: PricingItem[]): void {
+  safeSet(STORAGE_KEYS.PRICING, items);
+}
+
+export function resetPricingToDefault(): PricingItem[] {
+  safeSet(STORAGE_KEYS.PRICING, initialPricing);
+  return initialPricing;
+}
+
 

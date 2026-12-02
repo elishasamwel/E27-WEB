@@ -25,6 +25,17 @@ export interface ServiceItem {
   active: boolean;
 }
 
+export type PricingCategory = 'government' | 'digital';
+
+export interface PricingItem {
+  id: string;
+  category: PricingCategory;
+  name: string;
+  priceLabel: string;
+  active: boolean;
+  order: number;
+}
+
 export type ApplicationStatus = 
   | 'New'
   | 'Received'

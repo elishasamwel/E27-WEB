@@ -26,6 +26,7 @@ import { ServiceItem, Language, ServiceCategory } from '../../types';
 import { translations } from '../../translations';
 import { getServices, getSettings, getWhatsAppCleanNumber } from '../../services/storage';
 import { ServiceCard } from '../services/ServiceCard';
+import { StatsSection } from './StatsSection';
 
 interface HomePageProps {
   currentLang: Language;
@@ -290,6 +291,9 @@ export function HomePage({
           </div>
         </div>
       </section>
+
+      {/* 4B. HOMEPAGE STATISTICS SECTION */}
+      <StatsSection />
 
       {/* 5. FREQUENTLY ASKED QUESTIONS */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

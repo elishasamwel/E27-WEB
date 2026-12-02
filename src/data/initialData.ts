@@ -1,4 +1,4 @@
-import { ServiceItem, BlogPost, ServiceApplication, BlogComment, WebsiteSettings, CustomerProfile } from '../types';
+import { ServiceItem, BlogPost, ServiceApplication, BlogComment, WebsiteSettings, CustomerProfile, PricingItem } from '../types';
 
 export const initialServices: ServiceItem[] = [
   // 1. Cheti cha Kuzaliwa
@@ -1632,3 +1632,121 @@ export const initialSettings: WebsiteSettings = {
   },
   disclaimer: 'E27 is an independent private digital service provider and is not affiliated with, sponsored by, or operated by the Government of Tanzania. All official certificates and permits are processed and issued solely by respective state authorities.',
 };
+
+export const initialPricing: PricingItem[] = [
+  // Government Services Pricing
+  {
+    id: 'price-gov-1',
+    category: 'government',
+    name: 'Cheti cha Kuzaliwa',
+    priceLabel: 'Starting from TZS 30,000',
+    active: true,
+    order: 1,
+  },
+  {
+    id: 'price-gov-2',
+    category: 'government',
+    name: 'Cheti cha Kifo',
+    priceLabel: 'Starting from TZS 30,000',
+    active: true,
+    order: 2,
+  },
+  {
+    id: 'price-gov-3',
+    category: 'government',
+    name: 'TIN Number',
+    priceLabel: 'Starting from TZS 10,000',
+    active: true,
+    order: 3,
+  },
+  {
+    id: 'price-gov-4',
+    category: 'government',
+    name: 'Kusajili Jina la Biashara',
+    priceLabel: 'Starting from TZS 50,000',
+    active: true,
+    order: 4,
+  },
+  {
+    id: 'price-gov-5',
+    category: 'government',
+    name: 'Kusajili Kampuni',
+    priceLabel: 'Starting from TZS 250,000',
+    active: true,
+    order: 5,
+  },
+  {
+    id: 'price-gov-6',
+    category: 'government',
+    name: 'Partnership Registration',
+    priceLabel: 'Starting from TZS 150,000',
+    active: true,
+    order: 6,
+  },
+  {
+    id: 'price-gov-7',
+    category: 'government',
+    name: 'Business Licence Assistance',
+    priceLabel: 'Starting from TZS 50,000',
+    active: true,
+    order: 7,
+  },
+  {
+    id: 'price-gov-8',
+    category: 'government',
+    name: 'NeST Registration',
+    priceLabel: 'Starting from TZS 100,000',
+    active: true,
+    order: 8,
+  },
+
+  // Digital Services Pricing
+  {
+    id: 'price-dig-1',
+    category: 'digital',
+    name: 'Website Design Basic',
+    priceLabel: 'Starting from TZS 300,000',
+    active: true,
+    order: 1,
+  },
+  {
+    id: 'price-dig-2',
+    category: 'digital',
+    name: 'Website Design Business',
+    priceLabel: 'Starting from TZS 600,000',
+    active: true,
+    order: 2,
+  },
+  {
+    id: 'price-dig-3',
+    category: 'digital',
+    name: 'Website Design Advanced',
+    priceLabel: 'Starting from TZS 1,500,000',
+    active: true,
+    order: 3,
+  },
+  {
+    id: 'price-dig-4',
+    category: 'digital',
+    name: 'Website Maintenance',
+    priceLabel: 'Starting from TZS 100,000/month',
+    active: true,
+    order: 4,
+  },
+  {
+    id: 'price-dig-5',
+    category: 'digital',
+    name: '.co.tz Domain Registration',
+    priceLabel: 'Starting from TZS 35,000/year',
+    active: true,
+    order: 5,
+  },
+  {
+    id: 'price-dig-6',
+    category: 'digital',
+    name: 'Hosting Package',
+    priceLabel: 'Starting from TZS 150,000/year',
+    active: true,
+    order: 6,
+  },
+];

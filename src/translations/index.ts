@@ -5,6 +5,7 @@ export interface TranslationSchema {
     home: string;
     about: string;
     services: string;
+    pricing: string;
     blog: string;
     contact: string;
     track: string;
@@ -157,6 +158,7 @@ export const translations: Record<Language, TranslationSchema> = {
       home: 'Home',
       about: 'About Us',
       services: 'Services',
+      pricing: 'Pricing',
       blog: 'Blog',
       contact: 'Contact Us',
       track: 'Track Application',
@@ -269,6 +271,7 @@ export const translations: Record<Language, TranslationSchema> = {
       home: 'Mwanzo',
       about: 'Kuhusu Sisi',
       services: 'Huduma Zetu',
+      pricing: 'Bei Zetu',
       blog: 'Makala & Elimu',
       contact: 'Wasiliana Nasi',
       track: 'Fuatilia Maombi',
@@ -381,6 +384,7 @@ export const translations: Record<Language, TranslationSchema> = {
       home: '首页',
       about: '关于我们',
       services: '核心服务',
+      pricing: '服务报价',
       blog: '行业博客',
       contact: '联系我们',
       track: '查询申请进度',
@@ -493,6 +497,7 @@ export const translations: Record<Language, TranslationSchema> = {
       home: 'Accueil',
       about: 'À Propos',
       services: 'Services',
+      pricing: 'Tarifs',
       blog: 'Blog & Guides',
       contact: 'Contact',
       track: 'Suivi de Dossier',
@@ -605,6 +610,7 @@ export const translations: Record<Language, TranslationSchema> = {
       home: 'Startseite',
       about: 'Über Uns',
       services: 'Dienstleistungen',
+      pricing: 'Preise',
       blog: 'Blog & Ratgeber',
       contact: 'Kontakt',
       track: 'Status Prüfen',

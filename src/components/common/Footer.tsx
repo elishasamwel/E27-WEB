@@ -41,8 +41,9 @@ export function Footer({
 
   const quickLinks = [
     { id: 'home', label: t.nav.home },
-    { id: 'about', label: t.nav.about },
     { id: 'services', label: t.nav.services },
+    { id: 'pricing', label: t.nav.pricing },
+    { id: 'about', label: t.nav.about },
     { id: 'contact', label: t.nav.contact },
     { id: 'admin', label: t.nav.admin },
   ];

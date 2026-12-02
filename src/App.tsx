@@ -6,16 +6,75 @@ import { Footer } from './components/common/Footer';
 import { HomePage } from './components/home/HomePage';
 import { AboutPage } from './components/about/AboutPage';
 import { ServicesPage } from './components/services/ServicesPage';
+import { PricingPage } from './components/pricing/PricingPage';
 import { ContactPage } from './components/contact/ContactPage';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { ApplicationModal } from './components/services/ApplicationModal';
 import { ServiceDetailModal } from './components/services/ServiceDetailModal';
 import { SubmissionSuccessModal } from './components/services/SubmissionSuccessModal';
-import { MessageCircle, ArrowUp } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
+
+const VALID_PAGES = ['home', 'services', 'pricing', 'about', 'contact', 'admin'] as const;
+
+const PAGE_SEO: Record<string, { title: string; description: string }> = {
+  home: {
+    title: 'E27 - Online & Digital Services | Chamazi, Temeke, Dar es Salaam',
+    description:
+      'E27 is your trusted partner for online and digital services in Tanzania — from RITA, TRA, BRELA, TAUSI, and NeST assistance to website design, hosting, domains, and IT solutions.',
+  },
+  services: {
+    title: 'E27 Services | RITA, TRA, BRELA, TAUSI, NeST & Web Solutions',
+    description:
+      'Explore E27 online services in Tanzania including birth & death certificates, TIN registration, business & company registration, NeST tenders, websites, and hosting.',
+  },
+  pricing: {
+    title: 'E27 Pricing | Online & Digital Services in Tanzania',
+    description:
+      'View E27 service pricing for birth certificates, death certificates, TIN registration, business registration, websites, domains, and digital services in Tanzania.',
+  },
+  about: {
+    title: 'About E27 | Independent Digital Consultancy in Dar es Salaam',
+    description:
+      'Learn about E27 in Chamazi, Temeke, Dar es Salaam — bridging individuals and businesses to Tanzania government portals and modern web technology.',
+  },
+  contact: {
+    title: 'Contact E27 | Chamazi, Temeke, Dar es Salaam & WhatsApp Support',
+    description:
+      'Contact E27 in Chamazi, Temeke, Dar es Salaam or reach us on WhatsApp +255 714 530 815 for fast assistance with online and digital services.',
+  },
+  admin: {
+    title: 'E27 Admin Portal | Central Management Dashboard',
+    description:
+      'E27 central operations console for managing service requests, customer inquiries, pricing, and website settings.',
+  },
+};
+
+function getInitialPageFromLocation(): string {
+  if (typeof window === 'undefined') return 'home';
+  const pathSegment = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (VALID_PAGES.includes(pathSegment as (typeof VALID_PAGES)[number])) {
+    return pathSegment;
+  }
+  const hashSegment = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (VALID_PAGES.includes(hashSegment as (typeof VALID_PAGES)[number])) {
+    return hashSegment;
+  }
+  return 'home';
+}
+
+function upsertMetaTag(attrName: 'name' | 'property', attrValue: string, content: string) {
+  let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
 
 export default function App() {
   // Navigation State
-  const [activePage, setActivePage] = useState<string>('home');
+  const [activePage, setActivePage] = useState<string>(getInitialPageFromLocation);
   const [trackRefId, setTrackRefId] = useState<string>('');
 
   // Language State
@@ -45,11 +104,49 @@ export default function App() {
   const settings = getSettings();
   const allServices = getServices();
 
-  // Scroll to top on page change
+  // Scroll to top on page change & sync browser path
   const navigateTo = (page: string) => {
-    setActivePage(page);
+    const normalized = VALID_PAGES.includes(page as (typeof VALID_PAGES)[number]) ? page : 'home';
+    setActivePage(normalized);
+    if (typeof window !== 'undefined') {
+      const targetPath = normalized === 'home' ? '/' : `/${normalized}`;
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ page: normalized }, '', targetPath);
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActivePage(getInitialPageFromLocation());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Update SEO metadata & canonical URL dynamically per active page
+  useEffect(() => {
+    const seo = PAGE_SEO[activePage] || PAGE_SEO.home;
+    document.title = seo.title;
+    upsertMetaTag('name', 'description', seo.description);
+    upsertMetaTag('property', 'og:title', seo.title);
+    upsertMetaTag('property', 'og:description', seo.description);
+    upsertMetaTag('property', 'og:site_name', 'E27');
+    upsertMetaTag('name', 'twitter:title', seo.title);
+    upsertMetaTag('name', 'twitter:description', seo.description);
+
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    upsertMetaTag('property', 'og:url', canonicalUrl);
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+  }, [activePage]);
 
   // Language Switcher handler
   const handleLanguageChange = (lang: Language) => {
@@ -114,6 +211,9 @@ export default function App() {
           />
         );
 
+      case 'pricing':
+        return <PricingPage currentLang={currentLang} onNavigate={navigateTo} />;
+
       case 'contact':
         return <ContactPage currentLang={currentLang} />;
 
@@ -131,7 +231,7 @@ export default function App() {
             currentLang={currentLang}
             onNavigate={navigateTo}
             onSelectServiceToApply={(srv) => setServiceToApply(srv)}
-            onSelectServiceToView={(srv) => setServiceToApply(srv)}
+            onSelectServiceToView={(srv) => setServiceToView(srv)}
             onSelectPost={() => {}}
           />
         );
